@@ -14,27 +14,12 @@ I now build AI systems for regulated finance. My work covers agentic workflows o
 
 Five connected open-source systems. Together they hold about 160,000 lines of Python and more than 9,000 automated tests, built with Claude Code under a locked, test-first process.
 
-```mermaid
-flowchart TB
-    SEC["SEC EDGAR<br/>Inline XBRL filings"]
-    MAC["Central-bank, agency<br/>and house research"]
-    MKT["Rates, equity, credit,<br/>options and FX data"]
-
-    subgraph AWS["Deployed on AWS by aws-genai-iac (Terraform, private networking, KMS)"]
-        XBRL["<b>XbrlRag</b><br/>Cited, audited answers<br/>over SEC filings"]
-        MACRO["<b>MacroRAG</b><br/>Citation-gated<br/>macro shock vectors"]
-        FAULT["<b>Faultline</b><br/>QuantLib pricing, VaR/ES,<br/>AI-grounded stress tests"]
-        INF["<b>RagInference</b><br/>Shared embed +<br/>rerank service"]
-    end
-
-    SEC --> XBRL
-    MAC --> MACRO
-    MKT --> FAULT
-    XBRL -- "fundamentals" --> FAULT
-    MACRO -- "shock vectors" --> FAULT
-    XBRL -.- INF
-    MACRO -.- INF
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+    <img alt="Architecture: SEC filings feed XbrlRag and macro research feeds MacroRAG; both feed Faultline along with market data. RagInference serves embeddings and reranking to both RAG apps. Everything runs on AWS, provisioned by aws-genai-iac." src="assets/architecture-light.svg" width="100%">
+  </picture>
+</p>
 
 | Project | What it does | Why it matters in a bank |
 |---|---|---|
@@ -71,4 +56,3 @@ About 750 pull requests went through this process in seven weeks.
 - **AI:** Claude Code, Claude SDK, RAG, MCP, Qdrant hybrid search, LLM evaluation, cost and audit controls
 - **Engineering:** Python, Java, Spark, Kafka, PostgreSQL, FastAPI, React
 - **Cloud:** AWS (ECS Fargate, EKS, RDS, S3, KMS, IAM), Terraform, Terragrunt, Docker
-
