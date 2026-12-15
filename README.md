@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36398850/README.md)
 ## Sanjay Yadav
 
 **Applied AI engineering for risk and finance: AI systems whose numbers you can audit.**
