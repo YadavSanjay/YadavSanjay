@@ -72,4 +72,3 @@ About 750 pull requests went through this process in seven weeks.
 - **Engineering:** Python, Java, Spark, Kafka, PostgreSQL, FastAPI, React
 - **Cloud:** AWS (ECS Fargate, EKS, RDS, S3, KMS, IAM), Terraform, Terragrunt, Docker
 
-<sub>Personal projects, shared as-is. Nothing here is investment advice.</sub>
